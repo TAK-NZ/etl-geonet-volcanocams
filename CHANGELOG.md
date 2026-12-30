@@ -13,6 +13,7 @@
 ### v1.2.3
 - :bug: Set the default CoT stale time of the camera features to 5 minutes (`stale: 300000`, a millisecond offset from the time of submission). Without it `@tak-ps/node-cot` applies its own default of 20 seconds, which is much shorter than the `rate(5 minutes)` schedule, so cameras went stale between polls. The value is a fixed constant in `task.ts` (`DEFAULT_COT_STALE_MS`), matching `etl-adsbx` and `etl-aishub`, and is not a configurable setting
 - :white_check_mark: Add a test for the stale constant. The feature building inside `control()` is not covered, as it needs the GeoNet network call
+- :arrow_up: Run `npm update` within the existing ranges (lockfile only). `npm audit` and `npm audit --production` report 0 vulnerabilities
 ### v1.2.2
 - :arrow_up: Update `@tak-ps/etl` to `^11.6.0`, which brings `@tak-ps/node-cot` from 14.61.2 to 14.69.0 (latest). The camera icon `bb4df0a6-ca8d-4ba8-bb9e-3deb97ff015e:Infrastructure/INF.21.CameraCCTV.png` already ends in `.png`, so node-cot produces the same `iconsetpath` as before and no code or test change was needed
 - :arrow_up: Update the other dependencies within their existing ranges (`eslint`, `tsx`, `typescript-eslint`). `npm audit` and `npm audit --production` report 0 vulnerabilities. `typescript` stays on 6.0.3 as `typescript-eslint` still limits supported versions to below 6.1.0
