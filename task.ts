@@ -4,6 +4,11 @@ import ETL, { Event, SchemaType, handler as internal, local, InvocationType, Dat
 
 const Env = Type.Object({});
 
+// Default CoT stale/timeout offset in milliseconds. Without this, @tak-ps/node-cot
+// defaults to just 20 seconds, which is far shorter than the 5 minute polling
+// schedule and causes cameras to go stale between updates.
+export const DEFAULT_COT_STALE_MS = 5 * 60 * 1000;
+
 // Define types for GeoNet Volcano Camera data structure
 const CameraFeature = Type.Object({
     id: Type.String(),
@@ -92,6 +97,7 @@ export default class Task extends ETL {
                             icon: 'bb4df0a6-ca8d-4ba8-bb9e-3deb97ff015e:Infrastructure/INF.21.CameraCCTV.png',
                             time: cameraTime,
                             start: cameraTime,
+                            stale: DEFAULT_COT_STALE_MS,
                             sensor: {
                                 elevation: 0,
                                 vfov: 45,

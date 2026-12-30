@@ -8,7 +8,7 @@ process.env.ETL_API = process.env.ETL_API || 'http://localhost:5001';
 process.env.ETL_LAYER = process.env.ETL_LAYER || '1';
 process.env.ETL_TOKEN = process.env.ETL_TOKEN || 'etl.test-token';
 
-const { default: Task } = await import('../task.js');
+const { default: Task, DEFAULT_COT_STALE_MS } = await import('../task.js');
 
 test('Task static config', () => {
     assert.equal(Task.name, 'etl-geonet-volcanocams');
@@ -73,4 +73,9 @@ test('capabilities.json is a valid manifest matching the task', async () => {
     }
 
     assert.equal(doc.invocations.incoming?.schedule?.default.schedule, 'rate(5 minutes)');
+});
+
+test('Default CoT stale time is 5 minutes', () => {
+    // @tak-ps/node-cot reads an integer stale value as a millisecond offset from now
+    assert.equal(DEFAULT_COT_STALE_MS, 5 * 60 * 1000);
 });

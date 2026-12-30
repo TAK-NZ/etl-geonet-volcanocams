@@ -1,7 +1,7 @@
 {
     "name": "etl-geonet-volcanocams",
     "type": "module",
-    "version": "1.2.2",
+    "version": "1.2.3",
     "description": "ETL to bring GeoNet volcano camera data into the TAK",
     "main": "index.js",
     "scripts": {
