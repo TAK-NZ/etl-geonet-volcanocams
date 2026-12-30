@@ -10,6 +10,10 @@
 
 ## Version History
 
+### v1.2.2
+- :arrow_up: Update `@tak-ps/etl` to `^11.6.0`, which brings `@tak-ps/node-cot` from 14.61.2 to 14.69.0 (latest). The camera icon `bb4df0a6-ca8d-4ba8-bb9e-3deb97ff015e:Infrastructure/INF.21.CameraCCTV.png` already ends in `.png`, so node-cot produces the same `iconsetpath` as before and no code or test change was needed
+- :arrow_up: Update the other dependencies within their existing ranges (`eslint`, `tsx`, `typescript-eslint`). `npm audit` and `npm audit --production` report 0 vulnerabilities. `typescript` stays on 6.0.3 as `typescript-eslint` still limits supported versions to below 6.1.0
+- :rocket: Use Node 26 in the Lambda base image (`public.ecr.aws/lambda/nodejs:26`) and in the lint and deploy workflows, matching the other TAK-NZ ETLs. `engines` stays at `>= 24`
 ### v1.2.1
 - :arrow_up: Update `@tak-ps/etl` to `^11.4.0`. CloudTAK v14 requires ETLs to be on ETL-Base v11 or higher. v11 publishes Output schemas as named schemas, so this task needed no code change, and the release also works with CloudTAK v13
 - :arrow_up: Update the other dependencies within their existing ranges, which clears the `npm audit --production` findings that the deploy workflow checks
