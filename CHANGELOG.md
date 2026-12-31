@@ -10,6 +10,10 @@
 
 ## Version History
 
+### v1.3.0
+- :tada: Add a second CoT link to each camera that points at the latest picture (`https://images.geonet.org.nz/volcano/cameras/latest/<camera id>.jpg`, `mime: image/jpeg`, remarks `Latest Image`), so CloudTAK can show an image preview in the feature details tab. The existing `View Camera` gallery link is kept unchanged as the second link. GeoNet serves the picture as `application/octet-stream`, so a browser downloads it when opened directly. CloudTAK loads link images through its image proxy, which detects the image type. This is based on reading the CloudTAK source and has not been verified on a live CloudTAK instance
+- :white_check_mark: Add a test for the camera links. The link building is a small exported function (`cameraLinks`) in `task.ts`, as the rest of `control()` needs the GeoNet network call
+- :pencil2: Known separate issue, left untouched: GeoNet lists the camera `ngauruhoetongariro` under two volcano groups in `all.json`, which yields the same feature id twice
 ### v1.2.3
 - :bug: Set the default CoT stale time of the camera features to 5 minutes (`stale: 300000`, a millisecond offset from the time of submission). Without it `@tak-ps/node-cot` applies its own default of 20 seconds, which is much shorter than the `rate(5 minutes)` schedule, so cameras went stale between polls. The value is a fixed constant in `task.ts` (`DEFAULT_COT_STALE_MS`), matching `etl-adsbx` and `etl-aishub`, and is not a configurable setting
 - :white_check_mark: Add a test for the stale constant. The feature building inside `control()` is not covered, as it needs the GeoNet network call
