@@ -9,6 +9,24 @@ const Env = Type.Object({});
 // schedule and causes cameras to go stale between updates.
 export const DEFAULT_COT_STALE_MS = 5 * 60 * 1000;
 
+// Build the CoT links of a camera. The first link points at the latest picture so
+// CloudTAK shows an image preview, the second one at the camera gallery on the GeoNet site.
+export function cameraLinks(cameraId: string) {
+    return [{
+        uid: `volcano-camera-${cameraId}-image`,
+        relation: 'r-u',
+        mime: 'image/jpeg',
+        url: `https://images.geonet.org.nz/volcano/cameras/latest/${cameraId}.jpg`,
+        remarks: 'Latest Image'
+    }, {
+        uid: `volcano-camera-${cameraId}-link`,
+        relation: 'r-u',
+        mime: 'text/html',
+        url: `https://www.geonet.org.nz/volcano/cameras/${cameraId}`,
+        remarks: 'View Camera'
+    }];
+}
+
 // Define types for GeoNet Volcano Camera data structure
 const CameraFeature = Type.Object({
     id: Type.String(),
@@ -83,7 +101,6 @@ export default class Task extends ETL {
             for (const group of volcanoGroups) {
                 for (const camera of group.features) {
                     const [lat, lon] = camera.geometry.coordinates;
-                    const cameraUrl = `https://www.geonet.org.nz/volcano/cameras/${camera.id}`;
                     
                     // Optimized timezone conversion
                     const cameraTime = this.convertNZTimeToISO(camera.properties['latest-timestamp']);
@@ -108,13 +125,7 @@ export default class Task extends ETL {
                                 fov: 45
                             },
                             'marker-color': '#D1B5D3',
-                            links: [{
-                                uid: `volcano-camera-${camera.id}-link`,
-                                relation: 'r-u',
-                                mime: 'text/html',
-                                url: cameraUrl,
-                                remarks: 'View Camera'
-                            }],
+                            links: cameraLinks(camera.id),
                             remarks: [
                                 `Camera: ${camera.properties.title}`,
                                 `Volcano: ${camera['volcano-title'].join(', ')}`,
